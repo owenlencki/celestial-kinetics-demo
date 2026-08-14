@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+.env*
+assets/source-originals/
+.DS_Store
+npm-debug.log*

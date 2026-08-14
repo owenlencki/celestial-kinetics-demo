@@ -1,0 +1,38 @@
+{
+  "name": "celestial-kinetics-flight-academy-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4175 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "prerender": "node scripts/prerender.mjs",
+    "build": "npm run typecheck && npm run build:client && npm run build:ssr && npm run prerender && npm run qa",
+    "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort",
+    "pages:check": "SITE_BASE=/celestial-kinetics-demo/ VITE_SITE_URL=https://owenlencki.github.io/celestial-kinetics-demo npm run build",
+    "pages:preview": "SITE_BASE=/celestial-kinetics-demo/ VITE_SITE_URL=https://owenlencki.github.io/celestial-kinetics-demo vite preview --host 127.0.0.1 --port 4275 --strictPort",
+    "qa": "node scripts/qa.mjs",
+    "assets": "node scripts/optimize-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.2.8",
+    "@fontsource-variable/source-serif-4": "5.2.8",
+    "lucide-react": "0.468.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "sharp": "0.35.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.6"
+  }
+}

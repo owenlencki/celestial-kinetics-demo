@@ -1,0 +1,361 @@
+/* Progressive motion: the site remains fully visible when JavaScript is absent. */
+.motion-ready main,
+.motion-ready .site-footer {
+  overflow-x: clip;
+}
+
+.motion-progress {
+  position: fixed;
+  z-index: 240;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.motion-progress > span {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300), var(--teal-200));
+  box-shadow: 0 0 14px rgb(221 155 24 / 52%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.site-header {
+  transition: box-shadow 360ms ease, filter 360ms ease;
+}
+
+.site-header--scrolled {
+  box-shadow: 0 14px 36px rgb(6 27 42 / 12%);
+}
+
+.motion-ready [data-motion] {
+  opacity: 0;
+  translate: 0 34px;
+  filter: blur(5px);
+  transition:
+    opacity 680ms cubic-bezier(.2, .75, .25, 1),
+    translate 820ms cubic-bezier(.16, 1, .3, 1),
+    scale 980ms cubic-bezier(.16, 1, .3, 1),
+    clip-path 980ms cubic-bezier(.16, 1, .3, 1),
+    filter 620ms ease;
+  transition-delay: var(--motion-delay, 0ms);
+  will-change: opacity, translate;
+}
+
+.motion-ready [data-motion="left"] {
+  translate: -46px 0;
+  scale: 1.025;
+  clip-path: inset(0 13% 0 0 round var(--radius-image));
+}
+
+.motion-ready [data-motion="right"] {
+  translate: 46px 0;
+  scale: 1.025;
+  clip-path: inset(0 0 0 13% round var(--radius-image));
+}
+
+.motion-ready [data-motion][data-motion-state="visible"] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  clip-path: inset(0);
+  filter: none;
+  will-change: auto;
+}
+
+/* Hero movement remains restrained: a slow scroll/pointer drift within the crop. */
+.motion-ready .page-hero__visual img {
+  width: 100%;
+  max-width: none;
+  height: calc(100% + 96px);
+  margin: -48px 0;
+  transform: translate3d(
+    var(--motion-pointer-x, 0),
+    calc(var(--motion-scroll-y, 0px) + var(--motion-pointer-y, 0px)),
+    0
+  );
+  transition: transform 550ms cubic-bezier(.2, .7, .2, 1);
+  will-change: transform;
+}
+
+.motion-ready .page-hero::before {
+  animation: motion-hero-glow 9s ease-in-out infinite alternate;
+}
+
+.motion-ready .runway-mark {
+  animation: motion-runway-float 5.5s ease-in-out infinite;
+}
+
+.motion-ready .runway-mark::before {
+  animation: motion-runway-dashes 1.8s linear infinite;
+}
+
+.motion-ready .runway-mark::after {
+  border-top-color: var(--gold-300);
+  animation: motion-orbit 14s linear infinite;
+}
+
+.motion-ready .first-step__badge {
+  animation: motion-badge-float 4.8s ease-in-out infinite;
+}
+
+.motion-ready .student-story__mark {
+  animation: motion-quote-float 6s ease-in-out infinite;
+}
+
+.motion-ready .program-card__icon svg,
+.motion-ready .pathway-grid svg,
+.motion-ready .change-grid svg,
+.motion-ready .event-purpose__grid svg,
+.motion-ready .archive-grid svg {
+  transform-origin: center;
+  transition: transform 520ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.motion-ready .program-card:nth-child(3n + 1) .program-card__icon {
+  animation: motion-icon-breathe 4.6s ease-in-out infinite;
+}
+
+.motion-ready .program-card:nth-child(3n + 2) .program-card__icon {
+  animation: motion-icon-breathe 4.6s 1.15s ease-in-out infinite;
+}
+
+.motion-ready .program-card:nth-child(3n) .program-card__icon {
+  animation: motion-icon-breathe 4.6s 2.3s ease-in-out infinite;
+}
+
+.motion-ready .gallery-ribbon picture:nth-child(odd) {
+  animation: motion-gallery-float 5.8s ease-in-out infinite alternate;
+}
+
+.motion-ready .gallery-ribbon picture:nth-child(even) {
+  animation: motion-gallery-float 6.4s 1s ease-in-out infinite alternate-reverse;
+}
+
+.motion-ready .cta-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.motion-ready .cta-section::before {
+  position: absolute;
+  z-index: -1;
+  top: -65%;
+  left: -22%;
+  width: 62%;
+  aspect-ratio: 1;
+  content: "";
+  background: radial-gradient(circle, rgb(255 255 255 / 14%), transparent 68%);
+  animation: motion-cta-glow 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.motion-ready .form-success {
+  animation: motion-success-in 620ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-ready .program-card,
+  .motion-ready .journey-card,
+  .motion-ready .pathway-grid article,
+  .motion-ready .process-grid article,
+  .motion-ready .principle-grid article,
+  .motion-ready .team-card,
+  .motion-ready .change-grid article,
+  .motion-ready .event-purpose__grid article,
+  .motion-ready .archive-grid article,
+  .motion-ready .contact-option-grid > a {
+    transition:
+      translate 480ms cubic-bezier(.16, 1, .3, 1),
+      transform 480ms cubic-bezier(.16, 1, .3, 1),
+      box-shadow 480ms ease,
+      background-color 300ms ease;
+  }
+
+  .motion-ready .program-card:hover,
+  .motion-ready .journey-card:hover,
+  .motion-ready .pathway-grid article:hover,
+  .motion-ready .process-grid article:hover,
+  .motion-ready .principle-grid article:hover,
+  .motion-ready .team-card:hover,
+  .motion-ready .change-grid article:hover,
+  .motion-ready .event-purpose__grid article:hover,
+  .motion-ready .archive-grid article:hover,
+  .motion-ready .contact-option-grid > a:hover {
+    z-index: 2;
+    box-shadow: 0 26px 58px rgb(6 27 42 / 14%);
+    translate: 0 -8px;
+  }
+
+  .motion-ready .program-card:hover .program-card__icon svg,
+  .motion-ready .pathway-grid article:hover > svg,
+  .motion-ready .change-grid article:hover > svg,
+  .motion-ready .event-purpose__grid article:hover > svg,
+  .motion-ready .archive-grid article:hover > svg {
+    transform: rotate(-7deg) scale(1.14);
+  }
+
+  .motion-ready .first-step__image img,
+  .motion-ready .program-intro__image img,
+  .motion-ready .kpcz-section__image img,
+  .motion-ready .split-feature__image img,
+  .motion-ready .fleet-item__image img,
+  .motion-ready .image-feature-card img,
+  .motion-ready .team-card__image img,
+  .motion-ready .speaker-pair img,
+  .motion-ready .gallery-ribbon img,
+  .motion-ready .visit-section__image img,
+  .motion-ready .event-archive__grid img,
+  .motion-ready .archive-photo__grid img {
+    transition: transform 1.15s cubic-bezier(.16, 1, .3, 1), filter 700ms ease;
+  }
+
+  .motion-ready .first-step__image:hover img,
+  .motion-ready .program-intro__image:hover img,
+  .motion-ready .kpcz-section__image:hover img,
+  .motion-ready .split-feature__image:hover img,
+  .motion-ready .fleet-item__image:hover img,
+  .motion-ready .image-feature-card:hover img,
+  .motion-ready .team-card:hover .team-card__image img,
+  .motion-ready .speaker-pair article:hover img,
+  .motion-ready .gallery-ribbon picture:hover img,
+  .motion-ready .visit-section__image:hover img,
+  .motion-ready .event-archive__grid > div:first-child:hover img,
+  .motion-ready .archive-photo__grid > div:first-child:hover img {
+    filter: saturate(1.08) contrast(1.02);
+    transform: scale(1.055);
+  }
+
+  .motion-ready .button svg,
+  .motion-ready .text-link svg,
+  .motion-ready .source-link svg,
+  .motion-ready .image-feature-card a svg,
+  .motion-ready .pathway-grid a svg {
+    transition: transform 360ms cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .motion-ready .button:hover svg,
+  .motion-ready .text-link:hover svg,
+  .motion-ready .source-link:hover svg,
+  .motion-ready .image-feature-card a:hover svg,
+  .motion-ready .pathway-grid a:hover svg {
+    transform: translateX(5px);
+  }
+
+  .motion-ready .image-feature-card > div {
+    transition: transform 600ms cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .motion-ready .image-feature-card:hover > div {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes motion-hero-glow {
+  from { opacity: .65; transform: translate3d(-2%, -2%, 0) scale(.98); }
+  to { opacity: 1; transform: translate3d(4%, 3%, 0) scale(1.06); }
+}
+
+@keyframes motion-runway-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes motion-runway-dashes {
+  to { background-position-y: 27px; }
+}
+
+@keyframes motion-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes motion-badge-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes motion-quote-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(2deg); }
+}
+
+@keyframes motion-icon-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes motion-gallery-float {
+  from { translate: 0 0; }
+  to { translate: 0 -9px; }
+}
+
+@keyframes motion-cta-glow {
+  from { transform: translate3d(0, 0, 0) scale(.9); }
+  to { transform: translate3d(118%, 16%, 0) scale(1.15); }
+}
+
+@keyframes motion-success-in {
+  from { opacity: 0; transform: translateY(20px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 860px) {
+  .motion-ready [data-motion="left"],
+  .motion-ready [data-motion="right"] {
+    translate: 0 30px;
+    clip-path: inset(8% 0 0 0 round var(--radius-image));
+  }
+
+  .motion-ready [data-motion][data-motion-state="visible"] {
+    translate: 0 0;
+    clip-path: inset(0);
+  }
+
+  .motion-ready .page-hero__visual img {
+    width: 100%;
+    height: calc(100% + 104px);
+    margin: -52px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-progress { display: none; }
+
+  .motion-ready [data-motion],
+  .motion-ready [data-motion][data-motion-state="visible"] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .motion-ready .page-hero__visual img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .motion-ready .page-hero::before,
+  .motion-ready .runway-mark,
+  .motion-ready .runway-mark::before,
+  .motion-ready .runway-mark::after,
+  .motion-ready .first-step__badge,
+  .motion-ready .student-story__mark,
+  .motion-ready .program-card__icon,
+  .motion-ready .gallery-ribbon picture,
+  .motion-ready .cta-section::before,
+  .motion-ready .form-success {
+    animation: none !important;
+  }
+}
