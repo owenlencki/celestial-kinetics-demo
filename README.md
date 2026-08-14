@@ -2,6 +2,8 @@
 
 This is a premium, 16-route redesign concept for Celestial Kinetics Flight Academy. It preserves the academy's blue-and-gold identity and first-party photography while giving prospective students a clearer path to **Start Training Today**.
 
+Live demo: [https://owenlencki.github.io/celestial-kinetics-demo/](https://owenlencki.github.io/celestial-kinetics-demo/)
+
 The interface includes a unified 24 px photography radius, responsive image crops, staggered in-view reveals, scroll progress, restrained hero parallax, ambient runway/gallery movement, and richer hover feedback. All motion is progressively enhanced and disabled when the operating system requests reduced motion.
 
 The source supports both the root-mounted localhost experience and the repository-mounted GitHub Pages URL. It does not use Netlify, Cloudflare, analytics, a CRM, or an external form handler.
@@ -38,6 +40,8 @@ The Pages build is configured for `https://owenlencki.github.io/celestial-kineti
 Preview the exact Pages artifact at [http://127.0.0.1:4275/celestial-kinetics-demo/](http://127.0.0.1:4275/celestial-kinetics-demo/). `pages:check` rebuilds all 16 physical routes with the repository prefix and public HTTPS metadata, then rejects localhost leaks, missing files, unprefixed internal URLs, and incorrect canonical, Open Graph, schema, sitemap, or robots values.
 
 The pinned official workflow at `.github/workflows/deploy-pages.yml` installs from the lockfile, runs the same Pages gate, and uploads only `dist/`. Source originals and environment files are excluded from Git; optimized deployable images remain in `public/images/`.
+
+The public repository is available at [github.com/owenlencki/celestial-kinetics-demo](https://github.com/owenlencki/celestial-kinetics-demo).
 
 ## Route overview
 
